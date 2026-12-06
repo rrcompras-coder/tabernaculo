@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabernáculo Apostólico</title>
+<meta name="description" content="Tabernáculo Apostólico – Cristo em vós, a esperança da glória. Rua José Joaquim, 354 – Ribeirão Preto. Dom 9h e 18h | Qua 20h.">
+<meta property="og:title" content="Tabernáculo Apostólico">
+<meta property="og:description" content="Cristo em vós, a esperança da glória. Dom 9h e 18h | Qua 20h">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛪</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== PERSONALIZE AQUI ====== */
+  :root{
+    --bg:#14183a;          /* fundo */
+    --bg-glow:#2b2f6b;     /* brilho do topo */
+    --card:rgba(255,255,255,.07);
+    --card-hover:rgba(255,255,255,.14);
+    --line:rgba(255,255,255,.16);
+    --text:#f4f1fb;
+    --muted:#b9b7d6;
+    --gold:#e8c46a;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{height:100%}
+  body{
+    min-height:100%;
+    font-family:"Nunito Sans",system-ui,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(120% 60% at 50% -10%, var(--bg-glow) 0%, transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding:max(40px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom));
+    display:flex;justify-content:center;
+  }
+  main{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+  .avatar{
+    width:112px;height:112px;border-radius:50%;
+    border:2px solid var(--gold);
+    padding:4px;background:var(--bg);
+    display:grid;place-items:center;overflow:hidden;
+    box-shadow:0 0 0 8px rgba(232,196,106,.10), 0 0 40px rgba(232,196,106,.25);
+    animation:glow 1.2s ease-out both;
+  }
+  .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+  .avatar svg{width:46px;height:46px;color:var(--gold)}
+  @keyframes glow{from{box-shadow:0 0 0 0 rgba(232,196,106,0),0 0 0 rgba(232,196,106,0);opacity:0}}
+
+  h1{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-weight:700;font-size:2.4rem;line-height:1.1;margin-top:22px;letter-spacing:.01em;
+  }
+  .verse{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.25rem;color:var(--gold);margin-top:8px}
+
+  .info{
+    width:100%;margin-top:22px;border:1px solid var(--line);border-radius:18px;
+    background:var(--card);padding:6px 18px;text-align:left;
+  }
+  .row{display:flex;gap:14px;align-items:flex-start;padding:13px 0}
+  .row + .row{border-top:1px solid var(--line)}
+  .row svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--gold)}
+  .row b{display:block;font-weight:700}
+  .row span{color:var(--muted);font-size:.95rem}
+  .row a{color:var(--gold);font-size:.9rem;font-weight:600;text-decoration:none}
+  .row a:hover{text-decoration:underline}
+
+  .links{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .link{
+    display:flex;align-items:center;gap:14px;
+    min-height:60px;padding:0 18px;border-radius:16px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--text);text-decoration:none;font-weight:700;font-size:1.05rem;
+    text-align:left;
+    transition:background .2s,transform .2s,border-color .2s;
+  }
+  .link:hover{background:var(--card-hover);border-color:var(--gold);transform:translateY(-2px)}
+  .link:focus-visible,.row a:focus-visible,.share:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .link .ic{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;
+  }
+  .link .ic svg{width:20px;height:20px}
+  .wa .ic{background:#25a35a}
+  .ig .ic{background:linear-gradient(45deg,#f5a623,#e1306c 55%,#833ab4)}
+  .yt .ic{background:#e02b20}
+  .link small{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:1px}
+
+  .live{
+    margin-left:auto;font-size:.75rem;font-weight:700;color:#fff;background:#e02b20;
+    padding:3px 9px;border-radius:99px;
+  }
+
+  .share{
+    margin-top:26px;background:none;border:1px solid var(--line);color:var(--muted);
+    padding:10px 18px;border-radius:99px;font:inherit;font-weight:600;cursor:pointer;
+    display:inline-flex;gap:8px;align-items:center;transition:color .2s,border-color .2s;
+  }
+  .share:hover{color:var(--text);border-color:var(--gold)}
+  .share svg{width:18px;height:18px}
+
+  footer{margin-top:22px;color:var(--muted);font-size:.8rem}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="avatar" id="avatar">
+    <!-- Troque o src pela sua imagem (ex.: logo.jpg na mesma pasta) -->
+    <img src="https://instagram.frao2-1.fna.fbcdn.net/v/t51.82787-19/627036971_18094359637949914_3637500771468064751_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GCvTXyXafahmuUhAAO83kOmt-3oybmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=gMCKq2kJ-0cQ7kNvwHGF9pL&_nc_oc=AdpBhdZC8Aka5-QiqZgb6SbQ86FWzn7D-FNchZkn76orivTGUSSPX9JAlJogSc7ZrlrvQJPJL6Bs3akeXzPK6IU3&_nc_zt=24&_nc_ht=instagram.frao2-1.fna&_nc_gid=q7JG3O8hr3K_qeB_RVEcSA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQW4xsxtrYbJL0qxSQ55NDMZnaJQbcVOCl1hty9q6d1E0g&oe=6B1B6630"
+         alt="Logo do Tabernáculo Apostólico" id="avatarImg">
+  </div>
+
+  <h1>Tabernáculo Apostólico</h1>
+  <p class="verse">Cristo em vós, a esperança da glória</p>
+
+  <section class="info" aria-label="Horários e endereço">
+    <div class="row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div>
+        <b>Cultos</b>
+        <span>Domingo às 9h e 18h<br>Quarta às 20h</span>
+      </div>
+    </div>
+    <div class="row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <div>
+        <b>Endereço</b>
+        <span>Rua José Joaquim, 354 – Ribeirão Preto</span><br>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Joaquim+354+Ribeir%C3%A3o+Preto" target="_blank" rel="noopener">Abrir no mapa</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="links" aria-label="Links">
+    <a class="link wa" href="https://wa.me/16994296623" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 20.500l1.600-5A8.500 8.500 0 1 1 21 11.500z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.800-2-1-1 .8c-1-.4-1.900-1.300-2.300-2.300l.8-1-1-2z"/></svg></span>
+      <span>Canal da Secretaria<small>Fale conosco pelo WhatsApp</small></span>
+    </a>
+
+    <a class="link ig" href="https://instagram.com/tabernaculo_apostolicorp" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor"/></svg></span>
+      <span>Instagram<small>@tabernaculo_apostolicorp</small></span>
+    </a>
+
+    <a class="link yt" href="https://youtube.com/@tabernaculoapostolicoribeiraop" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg></span>
+      <span>Culto ao vivo<small>Assista pelo YouTube</small></span>
+      <span class="live">AO VIVO</span>
+    </a>
+  </nav>
+
+  <button class="share" id="share" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg>
+    <span id="shareLabel">Compartilhar</span>
+  </button>
+
+  <footer>© <span id="year"></span> Tabernáculo Apostólico</footer>
+</main>
+
+<script>
+  // Ano no rodapé
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Se a imagem do logo falhar, mostra uma cruz no lugar
+  var img = document.getElementById('avatarImg');
+  img.addEventListener('error', function () {
+    document.getElementById('avatar').innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M6 9h12"/></svg>';
+  });
+
+  // Botão compartilhar
+  var btn = document.getElementById('share');
+  var label = document.getElementById('shareLabel');
+  btn.addEventListener('click', function () {
+    var data = { title: document.title, url: location.href };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(location.href).then(function () {
+        label.textContent = 'Link copiado';
+        setTimeout(function () { label.textContent = 'Compartilhar'; }, 2000);
+      });
+    }
+  });
+</script>
+</body>
+</html>
